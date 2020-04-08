@@ -59,3 +59,27 @@ NavigationManager обычно создается один на все прил�
 * **QS.Views.Dialog** - Базовые View диалогов.
 * **QS.Views.Resolve** - Модуль позволяющий создать соответствующий View для ViewModel.
 
+# Настройка TdiNavigationManager
+Ниже предлагается пример базовой настройки проекта для работы TdiNavigationManager, все основные классы которые необходимо зарегистрировать в AutoFac.
+
+```C#
+var builder = new ContainerBuilder();
+
+#region Навигация
+builder.RegisterType<ClassNamesHashGenerator>().As<IPageHashGenerator>();
+builder.Register((ctx) => new AutofacViewModelsTdiPageFactory(AppDIContainer)).As<IViewModelsPageFactory>();
+builder.Register((ctx) => new AutofacTdiPageFactory(AppDIContainer)).As<ITdiPageFactory>();
+builder.Register((ctx) => new AutofacViewModelsGtkPageFactory(AppDIContainer)).AsSelf();
+builder.RegisterType<TdiNavigationManager>().AsSelf().As<INavigationManager>().As<ITdiCompatibilityNavigation>().SingleInstance();
+builder.RegisterType<BasedOnNameTDIResolver>().As<ITDIWidgetResolver>();
+builder.Register(cc => new ClassNamesBaseGtkViewResolver(typeof(RdlViewerView), typeof(OrganizationView))).As<IGtkViewResolver>();
+#endregion
+
+#region ViewModels
+builder.RegisterAssemblyTypes(System.Reflection.Assembly.GetAssembly(typeof(OrganizationViewModel)))
+	.Where(t => t.IsAssignableTo<ViewModelBase>() && t.Name.EndsWith("ViewModel"))
+	.AsSelf();
+#endregion
+
+AppDIContainer = builder.Build();
+```
