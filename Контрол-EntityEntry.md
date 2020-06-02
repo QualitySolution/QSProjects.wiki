@@ -56,3 +56,38 @@ ViewModel элемента управление можно создать вру
 * **LegacyEEVMBuilderFactory** - аналогичный предыдущему но без связывания со свойством.
 
 # Примеры использования
+
+Создаем обычный билдер и EntityEntryViewModel для одного из свойств сущности.
+```C#
+var builder = new CommonEEVMBuilderFactory<Employee>(this, Entity, UoW, NavigationManager, AutofacScope);
+
+EntryLeaderViewModel = builder.ForProperty(x => x.Leader)
+	.UseViewModelJournalAndAutocompleter<LeadersJournalViewModel>()
+	.UseViewModelDialog<LeadersViewModel>()
+	.Finish();
+```
+Создание EntityEntryViewModel в диалоге TDI для выбора сущности нового журнала.
+```C#
+var builder = new LegacyEEVMBuilderFactory<Expense>(this, Entity, UoW, MainClass.MainWin.NavigationManager, AutofacScope);
+
+entryEmployee.ViewModel = builder.ForProperty(x => x.Employee)
+	.UseViewModelJournalAndAutocompleter<EmployeeJournalViewModel>()
+	.UseViewModelDialog<EmployeeViewModel>()
+	.Finish();
+```
+Пример открытия из диалога ViewModel справочников старого OrmReference и нового образца ViewModel.
+```C#
+var entryBuilder = new LegacyEEVMBuilderFactory<IssuanceSheet>(this, TdiTab, Entity, UoW, navigationManager) {
+		AutofacScope = AutofacScope
+	};
+
+OrganizationEntryViewModel = entryBuilder.ForProperty(x => x.Organization)
+	 .UseViewModelJournalAndAutocompleter<OrganizationJournalViewModel>()
+	 .UseViewModelDialog<OrganizationViewModel>()
+	 .Finish();
+
+SubdivisionEntryViewModel = entryBuilder.ForProperty(x => x.Subdivision)
+	 .UseOrmReferenceJournalAndAutocompleter()
+	 .UseTdiEntityDialog()
+	 .Finish();
+```
