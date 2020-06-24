@@ -91,3 +91,17 @@ SubdivisionEntryViewModel = entryBuilder.ForProperty(x => x.Subdivision)
 	 .UseTdiEntityDialog()
 	 .Finish();
 ```
+## Автоматический подбор класса журнала и диалога
+
+Общий и легаси билдеры поддерживаю автоматический подбор класса журнала и класса диалога. Для этого требуется чтобы AutoFac мог создать реализацию для интерфейса ``IViewModelResolver``. На текущий момент имеется реализация ``AutofacViewModelReslover`` этого интерфейса. Пример необходимой настройки в AutoFac:
+```C#
+builder.Register(x => new AutofacViewModelResolver(AppDIContainer)).As<IViewModelResolver>();
+```
+Данная реализация ищет по всем ViewModel-ям зарегистрированным в AutoFac. Журналы должен быть создан на базе класса ``EntityJournalViewModelBase``, а диалог на базе ``EntityDialogViewModelBase``, тогда решатель сможет найти подходящую Viewmodel по типу сущности для которой она сделана. Если ViewModel-ей для сущьности несколько то в результате подбора произойдет Exception. Если в результате подбора ViewModel не будет найдена то решатель вернет null. А билдер просто не создаст селектор или класс открытия диалога. Такое поведение позволит не падать, если в наличии только ViewModel журнала или только ViewModel диалога.
+
+Пример использования в коде диалога
+```C#
+entryEmployee.ViewModel = builder.ForProperty(x => x.Employee)
+    .MakeByType()
+    .Finish();
+```
