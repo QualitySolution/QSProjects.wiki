@@ -23,3 +23,25 @@ public virtual type property
 
 Самое частое использование это передача названия свойства через nameof. Пример `OnPropertyChanged(nameof(Property))`, если мы хотим откуда нибудь вручную вызвать события изменения свойства Property.
 
+Есть так же вариант указания имени свойства через лямбду `OnPropertyChanged<Entity>(x => x.Property))`.
+
+## Каскадное обновление свойств
+
+Иногда при изменение одного хранимого свойства, так же меняются другие расчетные свойства. Для таких ситуаций проще всего использовать атрибут `PropertyChangedAlsoAttribute`.
+
+Пример кода:
+```C#
+private type field;
+[PropertyChangedAlso(nameof(GenText1))]
+[PropertyChangedAlso(nameof(GenText2))]
+public virtual type Property
+{
+	get => field;
+	set => SetField(ref field, value);
+}
+
+public string GenText1 => $"Значение: {Property}";
+public string GenText2 => $"Данные: {Property}";
+
+```
+Здесь при установке свойства Property, помимо события изменения свойства Property, так же будут вызваны события изменения свойств GenText1 и GenText2
