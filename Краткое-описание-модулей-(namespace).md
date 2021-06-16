@@ -27,9 +27,9 @@
 * **QS.Validation** - Модуль проверки объектов на корректность заполнения перед сохранением или сменой состояния.
 * **QS.ViewModels** - Модуль работы с ViewModel-ями.
 * **[[QS.ViewModels.Control|Контрол EntityEntry]]** - ViewModel-и контролов или виджетов.
-* **QS.ViewModels.Dialog** - ViewModel-и диалогов.
+* **[[QS.ViewModels.Dialog|Диалоги приложения]]** - ViewModel-и диалогов.
 * **QS.Views.Control** - View контролов.
-* **QS.Views.Dialog** - View диалогов.
+* **[[QS.Views.Dialog|Диалоги приложения]]** - View диалогов.
 * **QS.Views.Resolve** - Модуль позволяющий создать соответствующий View для ViewModel.
 
 ## Смотри также
