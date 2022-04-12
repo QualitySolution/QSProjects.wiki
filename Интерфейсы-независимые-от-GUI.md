@@ -30,3 +30,4 @@ interactive.Question("Все совсем плохо. Продолжить?");
 
 ## Реализации
 * [QS.Dialog.GtkGuiDispatcher](https://github.com/QualitySolution/QSProjects/blob/master/QS.Project.Gtk/Dialog/GtkGuiDispatcher.cs) - Реализация для Gtk
+* [QS.Testing.Gui.GuiDispatcherForTests](https://github.com/QualitySolution/QSProjects/blob/master/QS.Testing/Testing.Gui/GuiDispatcherForTests.cs) - Реализация для тестирования.
