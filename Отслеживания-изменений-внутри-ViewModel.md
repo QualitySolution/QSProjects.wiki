@@ -10,9 +10,7 @@ builder.RegisterGeneric(typeof(NHibernateChangeMonitor<>))
 По умолчанию сервис регистрирует все изменения сохраняемы через Nhibernate не зависимо в какой сессии они сделаны. Для ограничение по UnitOfWork конкретного диалога или по нескольким диалогам, используется метод SetTargetUnitOfWorks(IUnitOfWork unitOfWork);
 
 ```C#
-
 changeMonitor.SetTargetUnitOfWorks(UoW);
-
 ```
 
 #Выборка id конкретного поля при изменении класса
