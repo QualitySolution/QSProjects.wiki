@@ -13,8 +13,6 @@ builder.RegisterGeneric(typeof(NHibernateChangeMonitor<>))
 changeMonitor.SetTargetUnitOfWorks(UoW);
 ```
 
-#Выборка id конкретного поля при изменении класса
-
 Если надо записать id какого-то поля у изменяемого объекта, а не самого объекта, то можно указать это поле через TargetField;
 
 ```C#
