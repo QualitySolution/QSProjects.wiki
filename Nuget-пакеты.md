@@ -15,4 +15,5 @@
 ## System.Drawing.Common 5.0.3
 
 System.Drawing.Common с 6.0.0 версии не работает на Unix.
+
 https://docs.microsoft.com/ru-ru/dotnet/core/compatibility/core-libraries/6.0/system-drawing-common-windows-only
