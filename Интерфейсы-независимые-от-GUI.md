@@ -22,7 +22,10 @@ interactive.Question("Все совсем плохо. Продолжить?");
 Существует интерфейс [IProgressBarDisplayable](https://github.com/QualitySolution/QSProjects/blob/master/QS.Project/Dialog/IProgressBarDisplayable.cs) реализующий управление прогресс баром без зависимости(это еще надо проверять, насколько он совместим к примеру с WPF) к определенной GUI.
 
 ## Реализации
-[QS.Widgets.ProgressWidget](https://github.com/QualitySolution/QSProjects/blob/master/QS.Project.Gtk/Widgets/ProgressWidget.cs) - Реализация виджета на GTK.
+* [QS.Widgets.ProgressWidget](https://github.com/QualitySolution/QSProjects/blob/master/QS.Project.Gtk/Widgets/ProgressWidget.cs) - Реализация виджета на GTK.
+* [QS.Dialog.ModalProgressCreator](https://github.com/QualitySolution/QSProjects/blob/master/QS.Project.Desktop/Dialog/ModalProgressCreator.cs) - Реализация создающая модальное окно с прогрессом текущей операции. Создает оно ProgressWindowViewModel с помощью INavigationManager.
+
+* [QS.Dialog.ViewModels.ProgressWindowViewModel](https://github.com/QualitySolution/QSProjects/blob/master/QS.Project.Desktop/Dialog/ViewModels/ProgressViewModel.cs) - Вью модель модального окна отображающая прогресс операции. После создания позволяет обратится к свойству Progress резализующее `IProgressBarDisplayable`.
 
 # Вызов GUI из другого потока
 
