@@ -28,8 +28,16 @@ interactive.Question(new [] {"Все очень плохо", "Я пережив�
 ## Реализации
 * [QS.Widgets.ProgressWidget](https://github.com/QualitySolution/QSProjects/blob/master/QS.Project.Gtk/Widgets/ProgressWidget.cs) - Реализация виджета на GTK.
 * [QS.Dialog.ModalProgressCreator](https://github.com/QualitySolution/QSProjects/blob/master/QS.Project.Desktop/Dialog/ModalProgressCreator.cs) - Реализация создающая модальное окно с прогрессом текущей операции. Создает оно ProgressWindowViewModel с помощью INavigationManager.
-
 * [QS.Dialog.ViewModels.ProgressWindowViewModel](https://github.com/QualitySolution/QSProjects/blob/master/QS.Project.Desktop/Dialog/ViewModels/ProgressViewModel.cs) - Вью модель модального окна отображающая прогресс операции. После создания позволяет обратится к свойству Progress резализующее `IProgressBarDisplayable`.
+
+## Остановка выполнения
+`ModalProgressCreator` и `ProgressWindowViewModel` поддерживают остановку(отмену) пользователей выполняемой операции.
+
+### ProgressWindowViewModel
+Если используется чистая `ProgressWindowViewModel` то она должна быть создана с параметром `userCanCancel = true` (значение по умолчанию false) чтобы создаваемый диалог был с крестиком. Пользователь сможет нажать на крестик остановив операцию, при этом ViewModel перед закрытием вызовет отмену для CancellationTokenSource диалога.
+
+### ModalProgressCreator
+С `ModalProgressCreator` работа происходить чуть иначе, в любом момент до запуска процесса(вызова Start) создателю можно проставить свойство `UserCanCancel = true`, после этого все созданные модальные прогрессы будут отменяемыми. Не забывайте получать токены отмены после запуска процесса через свойство `CancellationToken`, обработка не остановится сама, вам надо проверять факт отмены процесса через токен.
 
 # Вызов GUI из другого потока
 
