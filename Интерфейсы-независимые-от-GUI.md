@@ -41,7 +41,7 @@ interactive.Question(new [] {"Все очень плохо", "Я пережив�
 
 # Вызов GUI из другого потока
 
-Все известные GUI работают в однопоточном режиме. Обращение компонентам GUI из других потоков крайне не рекомендуется. Поэтому для универсального кода знающего про эти особенности GUI, можно использовать интерфейс [QS.Dialog.IGuiDispatcher](https://github.com/QualitySolution/QSProjects/blob/master/QS.Project/Dialog/IGuiDispatcher.cs).
+Все известные GUI работают в однопоточном режиме. Обращение компонентам GUI из других потоков крайне не рекомендуется. Поэтому для универсального кода знающего про эти особенности GUI, можно использовать интерфейс [QS.Dialog.IGuiDispatcher](https://github.com/QualitySolution/QSProjects/blob/master/QS.Project.Desktop/Dialog/IGuiDispatcher.cs).
 
 ## Реализации
 * [QS.Dialog.GtkGuiDispatcher](https://github.com/QualitySolution/QSProjects/blob/master/QS.Project.Gtk/Dialog/GtkGuiDispatcher.cs) - Реализация для Gtk
