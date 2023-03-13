@@ -17,3 +17,7 @@
 System.Drawing.Common с 6.0.0 версии не работает на Unix.
 
 https://docs.microsoft.com/ru-ru/dotnet/core/compatibility/core-libraries/6.0/system-drawing-common-windows-only
+
+## SharpZipLib 1.3.3
+
+Изменился способ установки кодировки для zip файлов, вроде как теперь не используется глобальная настройка. Так как не на чем протестировать не стал разбираться как устанавливается параметр. Пока просто используем старую версию.
