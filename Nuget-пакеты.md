@@ -10,13 +10,16 @@
 
 ## RestSharp 106.15
 
-В версии 107 свойство Content используемое в библиотеке QS.Osrm использует уключевое слово init что не позволяет его использовать в проектах скомпилированных под Framework.
+В версии 107 свойство Content используемое в библиотеке QS.Osrm использует ключевое слово init что не позволяет его использовать в проектах скомпилированных под Framework.
 
 ## System.Drawing.Common 5.0.3
 
 System.Drawing.Common с 6.0.0 версии не работает на Unix.
 
 https://docs.microsoft.com/ru-ru/dotnet/core/compatibility/core-libraries/6.0/system-drawing-common-windows-only
+
+## NPOI 2.5.6
+Похоже новый NPOI отвязали от System.Drawing.Color. Чтобы обновится надо разбираться.
 
 ## SharpZipLib 1.3.3
 
