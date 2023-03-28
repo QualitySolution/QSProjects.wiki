@@ -41,6 +41,7 @@ ytreeviewRatings.ColumnsConfig = ColumnsConfigFactory.Create<Rating>()
 ### Типы ячеек(рендеров)
 
 * ComboRenderer - Ячейка с комбобоксом(выпадающий список)
+* DateRenderer - Ячейка для редактирование даты
 * EnumRenderer - Ячейка с выпадающим списком значений Enum
 * NumberRenderer - Числовая ячейка, поле редактирования со стрелочками вверх вниз
 * PixbufRenderer - Ячейка отображающая картинку или иконку
