@@ -13,6 +13,7 @@
 
 Реализации:
 * **JournalViewModelSelector<TEntity, TJournalViewModel>** - открывает журналы нового стиля с ViewModel, основанные на классе JournalViewModelBase.
+* **JournalViewModelSelector<TEntity, TJournalViewModel, TJournalFilterViewModel>** - Открывает журналы ViewModel с установкой параметров фильтра.
 * **OrmReferenceSelector** - открывает журнал самого старого стиля, реализуемый классом _OrmReference_, который работал с сущностями напрямую.
 
 ## IEntityAutocompleteSelector<TEntity>
@@ -20,6 +21,7 @@
 
 Реализации:
 * **JournalViewModelAutocompleteSelector<TEntity, TJournalViewModel>** - автодополнение, работающее на основе новых журналов JournalViewModelBase.
+* **JournalViewModelAutocompleteSelector<TEntity, TJournalViewModel, TJournalFilterViewModel>** - автодополнения, с установкой параметров фильтра.
 * **OrmReferenceAutocompleteSelector<TEntity>** - автодополнение, работающее на базе запроса NHibernate к базе, получающего сущности целиком. Реализация работает тем же способом, как виджет, открывающий журналы OrmReference.
 
 ## IEntityDlgOpener
@@ -91,6 +93,15 @@ SubdivisionEntryViewModel = entryBuilder.ForProperty(x => x.Subdivision)
 	 .UseTdiEntityDialog()
 	 .Finish();
 ```
+## Передача настроек фильтра
+Фильтр журнала может быть преднастроенным. Как показано ниже:
+```C#
+NomenclatureEntryViewModel = entryBuilder.ForProperty(x => x.Nomenclature)
+	.UseViewModelJournalAndAutocompleter<NomenclatureJournalViewModel, NomenclatureFilterViewModel>(f => f.ProtectionTools = protectionTools, f => f.ShowArchived = true)
+	.UseViewModelDialog<NomenclatureViewModel>()
+	.Finish();
+```
+
 ## Автоматический подбор класса журнала и диалога
 
 Общий и легаси билдеры поддерживаю автоматический подбор класса журнала и класса диалога. Для этого требуется чтобы AutoFac мог создать реализацию для интерфейса ``IViewModelResolver``. На текущий момент имеется реализация ``AutofacViewModelReslover`` этого интерфейса. Пример необходимой настройки в AutoFac:
