@@ -35,7 +35,7 @@ HasMany(x => x.Images).KeyColumn("nomenclature_id")
 	.CollectionType<ObservableList<NomenclatureImage>>();
 ```
 
-### Маппинг на все интерфейсы по конвенции.
+### Маппинг на все интерфейсы по конвенции
 
 В сущности в свойстве коллекции используем IObservableList<T> в маппинге при этом ничего специального добавлять не нужно.
 Любые сущности в проекте со свойствами IObservableList<T> будут маппиться автоматически.
