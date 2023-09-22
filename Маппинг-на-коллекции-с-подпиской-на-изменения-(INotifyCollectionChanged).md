@@ -6,34 +6,9 @@
 Если есть необходимость использовать другой лист, то можно заменить провайдер модели с помощью свойства в TreeView:
 TreeView.TreeModelProvider.
 
-## Есть 3 варианта маппинга:
+## Есть 2 варианта маппинга:
 
-### **1.** Маппинг напрямую на класс.
-
-В сущности в свойстве коллекции используем **ObservableList<T>** в маппинге при этом ничего специального добавлять не нужно.
-
-Пример:
-
-**Сущность**
-```C#
-private ObservableList<NomenclatureImage> images = new ObservableList<NomenclatureImage>();
-public virtual ObservableList<NomenclatureImage> Images
-{
-	get => images;
-	set => SetField(ref images, value);
-}
-```
-
-**Маппинг:**
-```C#
-HasMany(x => x.Images).KeyColumn("nomenclature_id")
-	.Inverse()
-	.Cascade.AllDeleteOrphan()
-	.LazyLoad();
-```
-
-
-### **2.** Маппинг на интерфейс.
+### **1.** Маппинг на интерфейс.
 
 В сущности в свойстве коллекции используем IObservableList<T> в маппинге при этом необходимо установить тип коллекции.
 
@@ -58,7 +33,7 @@ HasMany(x => x.Images).KeyColumn("nomenclature_id")
 	.CollectionType<ObservableList<NomenclatureImage>>();
 ```
 
-### **3.** Маппинг на все интерфейсы по конвенции.
+### **2.** Маппинг на все интерфейсы по конвенции.
 
 В сущности в свойстве коллекции используем IObservableList<T> в маппинге при этом ничего специального добавлять не нужно.
 Любые сущности в проекте со свойствами IObservableList<T> будут маппиться автоматически.
