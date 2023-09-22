@@ -8,17 +8,13 @@ TreeView.TreeModelProvider.
 
 Интерфейс **IObservableList** реализуют два класса:
 * ObservableList - По сути обычный лист, который можно использовать где угодно и получать уведомления об изменениях
-* PersistentGenericObservableBag - Класс коллеции которую создает NHibernate
+* PersistentGenericObservableBag - Класс коллекции которую может создавать NHibernate загружая вложенные в доменные объекты листы.
 
-## Есть 2 варианта маппинга:
+# Использование с NHibernate
 
-### **1.** Маппинг на интерфейс.
-
-В сущности в свойстве коллекции используем IObservableList<T> в маппинге при этом необходимо установить тип коллекции.
+## В доменном объекте
 
 Пример:
-
-**Сущность**
 ```C#
 private IObservableList<NomenclatureImage> images = new ObservableList<NomenclatureImage>();
 public virtual IObservableList<NomenclatureImage> Images
@@ -28,7 +24,9 @@ public virtual IObservableList<NomenclatureImage> Images
 }
 ```
 
-**Маппинг:**
+### Маппинг в каждом объекте 
+Для свойства коллекции IObservableList<T> в маппинге необходимо установить тип коллекции.
+
 ```C#
 HasMany(x => x.Images).KeyColumn("nomenclature_id")
 	.Inverse()
@@ -37,24 +35,11 @@ HasMany(x => x.Images).KeyColumn("nomenclature_id")
 	.CollectionType<ObservableList<NomenclatureImage>>();
 ```
 
-### **2.** Маппинг на все интерфейсы по конвенции.
+### Маппинг на все интерфейсы по конвенции.
 
 В сущности в свойстве коллекции используем IObservableList<T> в маппинге при этом ничего специального добавлять не нужно.
 Любые сущности в проекте со свойствами IObservableList<T> будут маппиться автоматически.
 
-Пример:
-
-**Сущность**
-```C#
-private IObservableList<NomenclatureImage> images = new ObservableList<NomenclatureImage>();
-public virtual IObservableList<NomenclatureImage> Images
-{
-	get => images;
-	set => SetField(ref images, value);
-}
-```
-
-**Маппинг:**
 ```C#
 HasMany(x => x.Images).KeyColumn("nomenclature_id")
 	.Inverse()
