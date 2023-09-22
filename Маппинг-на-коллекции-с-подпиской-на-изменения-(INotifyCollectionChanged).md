@@ -1,10 +1,14 @@
-## Описание
-Для маппинга на коллекцию реализующую подписку на изменения с помощью **INotifyCollectionChanged**
-используется класс **ObservableList** из проекта **QS.Extensions.Observable**.
+# Описание
+Если нужны коллекции с подпиской на изменения используйте **IObservableList** из проекта **QS.Extensions.Observable**.
+Данные классы реализуют интерфейсы **INotifyCollectionChanged** для отслеживания изменений самой коллекции и **INotifyCollectionElementChanged** для отслеживания изменений в элементах коллекций. 
 
-По умолчанию сейчас в TreeView используется новый IObservableList с помощью провайдера TreeModelProvider.
+yTreeView может использовать IObservableList с помощью провайдера TreeModelProvider, что позволяет ему обновлять отображение при изменении коллекции.
 Если есть необходимость использовать другой лист, то можно заменить провайдер модели с помощью свойства в TreeView:
 TreeView.TreeModelProvider.
+
+Интерфейс **IObservableList** реализуют два класса:
+* ObservableList - По сути обычный лист, который можно использовать где угодно и получать уведомления об изменениях
+* PersistentGenericObservableBag - Класс коллеции которую создает NHibernate
 
 ## Есть 2 варианта маппинга:
 
