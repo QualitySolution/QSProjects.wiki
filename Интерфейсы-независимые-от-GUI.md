@@ -31,17 +31,17 @@ interactive.Question(new [] {"Все очень плохо", "Я пережив�
 * [QS.Dialog.ViewModels.ProgressWindowViewModel](https://github.com/QualitySolution/QSProjects/blob/master/QS.Project.Desktop/Dialog/ViewModels/ProgressViewModel.cs) - Вью модель модального окна отображающая прогресс операции. После создания позволяет обратится к свойству Progress резализующее `IProgressBarDisplayable`.
 
 ## Остановка выполнения
-`ModalProgressCreator` и `ProgressWindowViewModel` поддерживают остановку(отмену) пользователей выполняемой операции.
+`ModalProgressCreator` и `ProgressWindowViewModel` поддерживают остановку(отмену) пользователем выполняемой операции.
 
 ### ProgressWindowViewModel
-Если используется чистая `ProgressWindowViewModel` то она должна быть создана с параметром `userCanCancel = true` (значение по умолчанию false) чтобы создаваемый диалог был с крестиком. Пользователь сможет нажать на крестик остановив операцию, при этом ViewModel перед закрытием вызовет отмену для CancellationTokenSource диалога.
+Если используется чистая `ProgressWindowViewModel`, то она должна быть создана с параметром `userCanCancel = true` (значение по умолчанию false), чтобы создаваемый диалог был с крестиком. Пользователь сможет нажать на крестик остановив операцию, при этом ViewModel перед закрытием вызовет отмену для CancellationTokenSource диалога.
 
 ### ModalProgressCreator
 С `ModalProgressCreator` работа происходить чуть иначе, в любом момент до запуска процесса(вызова Start) создателю можно проставить свойство `UserCanCancel = true`, после этого все созданные модальные прогрессы будут отменяемыми. Не забывайте получать токены отмены после запуска процесса через свойство `CancellationToken`, обработка не остановится сама, вам надо проверять факт отмены процесса через токен.
 
 # Вызов GUI из другого потока
 
-Все известные GUI работают в однопоточном режиме. Обращение компонентам GUI из других потоков крайне не рекомендуется. Поэтому для универсального кода знающего про эти особенности GUI, можно использовать интерфейс [QS.Dialog.IGuiDispatcher](https://github.com/QualitySolution/QSProjects/blob/master/QS.Project.Desktop/Dialog/IGuiDispatcher.cs).
+Все известные GUI работают в однопоточном режиме. Обращение компонентам GUI из других потоков крайне не рекомендуется. Поэтому для универсального кода, знающего про эти особенности GUI, можно использовать интерфейс [QS.Dialog.IGuiDispatcher](https://github.com/QualitySolution/QSProjects/blob/master/QS.Project.Desktop/Dialog/IGuiDispatcher.cs).
 
 ## Реализации
 * [QS.Dialog.GtkGuiDispatcher](https://github.com/QualitySolution/QSProjects/blob/master/QS.Project.Gtk/Dialog/GtkGuiDispatcher.cs) - Реализация для Gtk
