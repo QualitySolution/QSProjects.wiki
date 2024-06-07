@@ -61,31 +61,31 @@ ViewModel элемента управления можно создать вру
 
 Создаем обычный билдер и EntityEntryViewModel для одного из свойств сущности.
 ```C#
-var builder = new CommonEEVMBuilderFactory\<Employee\>(this, Entity, UoW, NavigationManager, AutofacScope);
+var builder = new CommonEEVMBuilderFactory<Employee>(this, Entity, UoW, NavigationManager, AutofacScope);
 
 EntryLeaderViewModel = builder.ForProperty(x => x.Leader)
-	.UseViewModelJournalAndAutocompleter\<LeadersJournalViewModel\>()
-	.UseViewModelDialog\<LeadersViewModel\>()
+	.UseViewModelJournalAndAutocompleter<LeadersJournalViewModel>()
+	.UseViewModelDialog<LeadersViewModel>()
 	.Finish();
 ```
 Создание EntityEntryViewModel в диалоге TDI для выбора сущности нового журнала.
 ```C#
-var builder = new LegacyEEVMBuilderFactory\<Expense\>(this, Entity, UoW, MainClass.MainWin.NavigationManager, AutofacScope);
+var builder = new LegacyEEVMBuilderFactory<Expense>(this, Entity, UoW, MainClass.MainWin.NavigationManager, AutofacScope);
 
 entryEmployee.ViewModel = builder.ForProperty(x => x.Employee)
-	.UseViewModelJournalAndAutocompleter\<EmployeeJournalViewModel\>()
-	.UseViewModelDialog\<EmployeeViewModel\>()
+	.UseViewModelJournalAndAutocompleter<EmployeeJournalViewModel>()
+	.UseViewModelDialog<EmployeeViewModel>()
 	.Finish();
 ```
 Пример открытия из диалога ViewModel справочников старого OrmReference и нового образца ViewModel.
 ```C#
-var entryBuilder = new LegacyEEVMBuilderFactory\<IssuanceSheet\>(this, TdiTab, Entity, UoW, navigationManager) {
+var entryBuilder = new LegacyEEVMBuilderFactory<IssuanceSheet>(this, TdiTab, Entity, UoW, navigationManager) {
 		AutofacScope = AutofacScope
 	};
 
 OrganizationEntryViewModel = entryBuilder.ForProperty(x => x.Organization)
-	 .UseViewModelJournalAndAutocompleter\<OrganizationJournalViewModel\>()
-	 .UseViewModelDialog\<OrganizationViewModel\>()
+	 .UseViewModelJournalAndAutocompleter<OrganizationJournalViewModel>()
+	 .UseViewModelDialog<OrganizationViewModel>()
 	 .Finish();
 
 SubdivisionEntryViewModel = entryBuilder.ForProperty(x => x.Subdivision)
@@ -97,8 +97,8 @@ SubdivisionEntryViewModel = entryBuilder.ForProperty(x => x.Subdivision)
 Фильтр журнала может быть преднастроенным. Как показано ниже:
 ```C#
 NomenclatureEntryViewModel = entryBuilder.ForProperty(x => x.Nomenclature)
-	.UseViewModelJournalAndAutocompleter\<NomenclatureJournalViewModel, NomenclatureFilterViewModel\>(f => f.ProtectionTools = protectionTools, f => f.ShowArchived = true)
-	.UseViewModelDialog\<NomenclatureViewModel\>()
+	.UseViewModelJournalAndAutocompleter<NomenclatureJournalViewModel, NomenclatureFilterViewModel>(f => f.ProtectionTools = protectionTools, f => f.ShowArchived = true)
+	.UseViewModelDialog<NomenclatureViewModel>()
 	.Finish();
 ```
 
@@ -106,7 +106,7 @@ NomenclatureEntryViewModel = entryBuilder.ForProperty(x => x.Nomenclature)
 
 Общий и легаси билдеры поддерживаю автоматический подбор класса журнала и класса диалога. Для этого требуется чтобы AutoFac мог создать реализацию для интерфейса ``IViewModelResolver``. На текущий момент имеется реализация ``AutofacViewModelReslover`` этого интерфейса. Пример необходимой настройки в AutoFac:
 ```C#
-builder.Register(x => new AutofacViewModelResolver(AppDIContainer)).As\<IViewModelResolver\>();
+builder.Register(x => new AutofacViewModelResolver(AppDIContainer)).As<IViewModelResolver>();
 ```
 Данная реализация ищет по всем ViewModel-ям зарегистрированным в AutoFac. Журналы должен быть создан на базе класса ``EntityJournalViewModelBase``, а диалог на базе ``EntityDialogViewModelBase``, тогда решатель сможет найти подходящую Viewmodel по типу сущности для которой она сделана. Если ViewModel-ей для сущьности несколько то в результате подбора произойдет Exception. Если в результате подбора ViewModel не будет найдена то решатель вернет null. А билдер просто не создаст селектор или класс открытия диалога. Такое поведение позволит не падать, если в наличии только ViewModel журнала или только ViewModel диалога.
 
