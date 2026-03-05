@@ -19,8 +19,13 @@ System.Drawing.Common с 6.0.0 версии не работает на Unix.
 https://docs.microsoft.com/ru-ru/dotnet/core/compatibility/core-libraries/6.0/system-drawing-common-windows-only
 
 ## NPOI 2.5.6
+
 Похоже новый NPOI отвязали от System.Drawing.Color. Чтобы обновится надо разбираться.
 
 ## SharpZipLib 1.3.3
 
 Изменился способ установки кодировки для zip файлов, вроде как теперь не используется глобальная настройка. Так как не на чем протестировать не стал разбираться как устанавливается параметр. Пока просто используем старую версию.
+
+## MySqlBackup.NET.MySqlConnector 2.6.0
+
+Из библиотеки удален MySqlScript придется переписывать код и решать возникающие проблемы с почетом команд и отображением прогресса.
