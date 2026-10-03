@@ -99,3 +99,6 @@ ytreeviewRatings.ColumnsConfig = ColumnsConfigFactory.Create<Rating>()
 ```C#
 buttonSave.BindCommand(ViewModel.SaveCommand);
 ```
+
+# Конвертеры
+Список готовых конвертеров для GTK и Avalonia смотрите на странице [[Конвертеры]].
