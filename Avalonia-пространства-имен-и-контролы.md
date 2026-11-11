@@ -47,6 +47,7 @@
 | ProgressWindowView | `QS.Dialog.Views` | Окно прогресса операции (содержит `ProgressPanel`). |
 | DeletionView, PrepareDeletionView, DeletionProcessView | `QS.Deletion.Views` | Диалоги удаления сущностей. |
 | ChangeLogView | `QS.Project.Versioning.Views` | История версий программы. |
+| NewVersionView | `QS.Updater.App.Views`, библиотека `QS.Updater.App.Avalonia` | Диалог обновления программы. Подключение: [[Обновления программы]]. |
 
 # Стили темы
 Общие стили лежат в `QS.Project.Avalonia/Themes/QSProjectTheme.axaml`, цвета приложение задает своей палитрой `QsBrush*`. Из того, что используется в диалогах:
